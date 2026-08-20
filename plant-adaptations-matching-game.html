@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Adaptations Match-Up | Grade 5 Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --board-dark:#132B1D;
+    --board:#1E3E2A;
+    --board-light:#2A5138;
+    --chalk-white:#F5F2E8;
+    --chalk-dim:#CFCBBE;
+    --wood:#8B5A2B;
+    --wood-dark:#5E3A1A;
+    --wood-light:#B07A42;
+    --c-cactus:#8FD9A8;
+    --c-rose:#F2A2A2;
+    --c-lily:#7EC8E3;
+    --c-makahiya:#C9A6F0;
+    --c-orchid:#F4D35E;
+    --correct:#6FCF97;
+    --wrong:#EB6B6B;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    min-height:100%;
+    background:
+      radial-gradient(ellipse at 20% 10%, #3a2416 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 90%, #2c1b10 0%, transparent 55%),
+      #1b1109;
+    font-family:'Nunito',sans-serif;
+    color:var(--chalk-white);
+    display:flex;
+    justify-content:center;
+    padding:22px 12px 60px;
+    touch-action:manipulation;
+    -webkit-text-size-adjust:100%;
+  }
+
+  .frame{
+    width:100%;
+    max-width:920px;
+    background:
+      repeating-linear-gradient(100deg, var(--wood) 0px, var(--wood-light) 3px, var(--wood) 7px, var(--wood-dark) 11px);
+    border-radius:18px;
+    padding:16px;
+    box-shadow:0 20px 45px rgba(0,0,0,.55), inset 0 0 0 3px rgba(0,0,0,.25);
+    position:relative;
+  }
+
+  .frame::before, .frame::after,
+  .frame .screw{
+    content:"";
+    position:absolute;
+    width:12px;height:12px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #d9c39a, #6b4b28 70%);
+    box-shadow:0 1px 2px rgba(0,0,0,.6);
+  }
+  .frame::before{top:10px;left:10px;}
+  .frame::after{top:10px;right:10px;}
+  .screw.bl{bottom:10px;left:10px;}
+  .screw.br{bottom:10px;right:10px;}
+
+  .board{
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,255,255,.05) 0%, transparent 8%),
+      radial-gradient(circle at 80% 75%, rgba(255,255,255,.04) 0%, transparent 10%),
+      radial-gradient(circle at 60% 15%, rgba(255,255,255,.03) 0%, transparent 6%),
+      linear-gradient(160deg, var(--board-light), var(--board) 45%, var(--board-dark));
+    border-radius:10px;
+    box-shadow:inset 0 0 60px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.04);
+    padding:clamp(16px,3.5vw,34px) clamp(14px,4vw,36px) 20px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  header.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:6px;
+  }
+
+  .titles{flex:1;min-width:220px;}
+
+  .eyebrow{
+    font-family:'Nunito',sans-serif;
+    font-weight:800;
+    letter-spacing:.14em;
+    font-size:.7rem;
+    color:var(--c-orchid);
+    text-transform:uppercase;
+    opacity:.85;
+    margin:0 0 4px;
+  }
+
+  h1{
+    font-family:'Kalam',cursive;
+    font-weight:700;
+    font-size:clamp(1.5rem,4.6vw,2.35rem);
+    margin:0 0 6px;
+    line-height:1.05;
+    text-shadow:0 0 10px rgba(245,242,232,.15);
+  }
+
+  .instructions{
+    font-size:clamp(.82rem,2vw,.95rem);
+    color:var(--chalk-dim);
+    max-width:56ch;
+    margin:0;
+  }
+
+  .scorebox{
+    font-family:'Kalam',cursive;
+    font-weight:700;
+    font-size:clamp(.95rem,2.4vw,1.15rem);
+    border:2px dashed var(--chalk-dim);
+    border-radius:16px 6px 16px 6px;
+    padding:8px 14px;
+    white-space:nowrap;
+    text-align:center;
+    background:rgba(255,255,255,.03);
+  }
+
+  .scorebox span{display:block;font-size:.62em;letter-spacing:.08em;color:var(--chalk-dim);font-family:'Nunito',sans-serif;font-weight:700;text-transform:uppercase;}
+
+  .restart-btn{
+    margin-top:8px;
+    font-family:'Nunito',sans-serif;
+    font-weight:700;
+    font-size:.78rem;
+    color:var(--board-dark);
+    background:var(--chalk-white);
+    border:none;
+    border-radius:20px;
+    padding:6px 14px;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    box-shadow:0 2px 0 rgba(0,0,0,.3);
+    transition:transform .12s ease;
+  }
+  .restart-btn:hover{transform:translateY(-1px);}
+  .restart-btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.3);}
+
+  .game-area{
+    position:relative;
+    margin-top:14px;
+  }
+
+  svg.lines-layer{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:visible;
+  }
+
+  .columns{
+    display:flex;
+    gap:clamp(10px,4vw,48px);
+    position:relative;
+    z-index:2;
+  }
+
+  .col{
+    flex:1;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    gap:clamp(10px,2vw,14px);
+  }
+
+  .col-label{
+    font-family:'Kalam',cursive;
+    font-size:.85rem;
+    color:var(--chalk-dim);
+    text-align:center;
+    margin-bottom:2px;
+    letter-spacing:.05em;
+  }
+
+  .card{
+    font-family:'Kalam',cursive;
+    font-size:clamp(.82rem,2.1vw,1rem);
+    line-height:1.25;
+    color:var(--chalk-white);
+    background:rgba(255,255,255,.02);
+    border:2.5px dashed rgba(245,242,232,.55);
+    border-radius:255px 14px 225px 14px/14px 225px 14px 255px;
+    padding:10px 12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    text-align:left;
+    width:100%;
+    min-height:44px;
+    position:relative;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+    -webkit-user-select:none;
+    transition:transform .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .col-a .card:nth-child(odd){transform:rotate(-.6deg);}
+  .col-a .card:nth-child(even){transform:rotate(.5deg);}
+  .col-b .card:nth-child(odd){transform:rotate(.6deg);}
+  .col-b .card:nth-child(even){transform:rotate(-.5deg);}
+
+  .card:hover:not(:disabled){border-color:var(--chalk-white);background:rgba(255,255,255,.06);}
+
+  .card:focus-visible{outline:3px solid var(--c-lily);outline-offset:2px;}
+
+  .badge{
+    flex:0 0 auto;
+    width:26px;height:26px;
+    border:2px solid currentColor;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:.85rem;
+  }
+
+  .card.selected{
+    border-style:solid;
+    border-color:var(--chalk-white);
+    background:rgba(255,255,255,.1);
+    box-shadow:0 0 14px rgba(245,242,232,.25);
+    transform:scale(1.03) rotate(0deg) !important;
+  }
+
+  .card.wrong{
+    animation:shake .4s ease;
+    border-color:var(--wrong) !important;
+    border-style:solid !important;
+  }
+
+  @keyframes shake{
+    0%,100%{transform:translateX(0) rotate(0);}
+    20%{transform:translateX(-6px) rotate(-1deg);}
+    40%{transform:translateX(5px) rotate(1deg);}
+    60%{transform:translateX(-4px) rotate(-.6deg);}
+    80%{transform:translateX(3px) rotate(.6deg);}
+  }
+
+  .card.matched{
+    cursor:default;
+    border-style:solid;
+    background:rgba(255,255,255,.04);
+    opacity:.92;
+    transform:rotate(0deg) !important;
+  }
+
+  .checkmark{
+    position:absolute;
+    top:-9px;right:-9px;
+    width:24px;height:24px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:.85rem;
+    font-weight:800;
+    color:var(--board-dark);
+    background:var(--chalk-white);
+    box-shadow:0 2px 4px rgba(0,0,0,.4);
+    opacity:0;
+    transform:scale(0);
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1), opacity .2s ease;
+  }
+  .card.matched .checkmark{opacity:1;transform:scale(1);}
+
+  .feedback{
+    min-height:1.4em;
+    text-align:center;
+    font-family:'Kalam',cursive;
+    font-size:clamp(.9rem,2.4vw,1.05rem);
+    margin-top:16px;
+    color:var(--c-orchid);
+  }
+
+  .completion{
+    margin-top:6px;
+    text-align:center;
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height .4s ease, opacity .4s ease;
+  }
+  .completion.show{
+    max-height:200px;
+    opacity:1;
+  }
+  .completion-inner{
+    display:inline-block;
+    border:2.5px dashed var(--correct);
+    border-radius:16px 6px 16px 6px;
+    padding:14px 22px;
+    background:rgba(111,207,151,.08);
+  }
+  .completion h2{
+    font-family:'Kalam',cursive;
+    margin:0 0 6px;
+    font-size:clamp(1.1rem,3vw,1.4rem);
+    color:var(--correct);
+  }
+  .completion p{margin:0;color:var(--chalk-dim);font-size:.9rem;}
+  .completion .signature{
+    margin-top:8px;
+    font-family:'Kalam',cursive;
+    font-size:.95rem;
+    color:var(--c-orchid);
+  }
+
+  .tray{
+    margin-top:14px;
+    background:linear-gradient(180deg, var(--wood-light), var(--wood-dark));
+    border-radius:8px;
+    padding:8px 14px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    box-shadow:inset 0 2px 4px rgba(0,0,0,.4);
+  }
+  .chalk{
+    width:34px;height:11px;
+    border-radius:6px;
+    box-shadow:0 1px 2px rgba(0,0,0,.4), inset 0 -2px 2px rgba(0,0,0,.15), inset 0 2px 1px rgba(255,255,255,.4);
+  }
+
+  .confetti-layer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:999;
+    overflow:hidden;
+  }
+  .leaf{
+    position:absolute;
+    top:-30px;
+    font-size:1.4rem;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    to{transform:translateY(105vh) rotate(360deg);opacity:.9;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .card, .restart-btn, .completion, .checkmark{transition:none;}
+    .card.wrong{animation:none;border-color:var(--wrong) !important;}
+    .leaf{display:none;}
+  }
+
+  @media (max-width:420px){
+    .badge{width:22px;height:22px;font-size:.72rem;}
+    .card{padding:8px 9px;gap:7px;}
+  }
+
+  footer.credit{
+    text-align:center;
+    font-size:.7rem;
+    color:#7a6a55;
+    margin-top:14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="frame">
+  <div class="screw bl"></div>
+  <div class="screw br"></div>
+
+  <div class="board">
+    <header class="top">
+      <div class="titles">
+        <p class="eyebrow">Quick Quiz &middot; Matching Type</p>
+        <h1>🌿 Plant Adaptations Match-Up</h1>
+        <p class="instructions">Tap a plant on the left, then tap its matching adaptation on the right. Match all five pairs!</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;">
+        <div class="scorebox"><span>Matched</span><span id="scoreText" style="font-size:1em;">0 / 5</span></div>
+        <button class="restart-btn" id="restartBtn" type="button">🧽 Erase &amp; Try Again</button>
+      </div>
+    </header>
+
+    <div class="game-area" id="gameArea">
+      <svg class="lines-layer" id="linesLayer"></svg>
+      <div class="columns">
+        <div class="col col-a" id="colA">
+          <p class="col-label">Column A &mdash; Plant</p>
+        </div>
+        <div class="col col-b" id="colB">
+          <p class="col-label">Column B &mdash; Adaptation</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="feedback" id="feedback" aria-live="polite">&nbsp;</p>
+
+    <div class="completion" id="completion">
+      <div class="completion-inner">
+        <h2>🎉 Great job, plant explorer!</h2>
+        <p>You matched every plant with its adaptation correctly.</p>
+        <p class="signature">— Prepared by Sir Justin 🌿</p>
+      </div>
+    </div>
+
+    <div class="tray">
+      <div class="chalk" style="background:var(--c-cactus)"></div>
+      <div class="chalk" style="background:var(--c-rose)"></div>
+      <div class="chalk" style="background:var(--c-lily)"></div>
+      <div class="chalk" style="background:var(--c-makahiya)"></div>
+      <div class="chalk" style="background:var(--c-orchid)"></div>
+    </div>
+  </div>
+
+  <footer class="credit">Grade 5 Science &middot; Animal and Plant Adaptation &middot; Size Up: Quick Quiz</footer>
+</div>
+
+<script>
+(function(){
+  const pairs = [
+    {id:1, plant:'Cactus',    letter:'A', adaptation:'Has spines to reduce water loss', color:'var(--c-cactus)'},
+    {id:2, plant:'Rose',      letter:'B', adaptation:'Has thorns for protection from predators', color:'var(--c-rose)'},
+    {id:3, plant:'Water lily',letter:'C', adaptation:'Has hollow stems for air passage and broad leaves for floatation', color:'var(--c-lily)'},
+    {id:4, plant:'Makahiya',  letter:'D', adaptation:'Has leaves that close when touched', color:'var(--c-makahiya)'},
+    {id:5, plant:'Orchid',    letter:'E', adaptation:'Has clinging roots that help absorb water vapor from the air', color:'var(--c-orchid)'}
+  ];
+
+  // Right column display order (kept distinct from left column order so it isn't a straight 1-to-1 visual line)
+  const rightOrder = [2,4,1,5,3]; // ids, shuffled
+
+  const colA = document.getElementById('colA');
+  const colB = document.getElementById('colB');
+  const linesLayer = document.getElementById('linesLayer');
+  const gameArea = document.getElementById('gameArea');
+  const scoreText = document.getElementById('scoreText');
+  const feedback = document.getElementById('feedback');
+  const completion = document.getElementById('completion');
+  const restartBtn = document.getElementById('restartBtn');
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let selectedLeft = null;
+  let selectedRight = null;
+  let score = 0;
+  const lineEls = {}; // id -> path element
+  const positiveMsgs = ["Great match! 🌱","You got it!","Nailed it! ✨","Correct! Nice work.","Super! That's a match."];
+  const negativeMsgs = ["Not quite — try again!","Hmm, not a match. Try another pair.","Almost! Give it another tap.","Oops! That pair doesn't match."];
+
+  function buildCards(){
+    colA.querySelectorAll('.card').forEach(el=>el.remove());
+    colB.querySelectorAll('.card').forEach(el=>el.remove());
+
+    pairs.forEach(p=>{
+      const btn = document.createElement('button');
+      btn.type='button';
+      btn.className='card';
+      btn.dataset.id = p.id;
+      btn.dataset.side = 'left';
+      btn.innerHTML = `<span class="badge">${p.id}</span><span>${p.plant}</span><span class="checkmark">✓</span>`;
+      btn.addEventListener('click', ()=>handleClick(btn,'left'));
+      colA.appendChild(btn);
+    });
+
+    rightOrder.forEach(id=>{
+      const p = pairs.find(x=>x.id===id);
+      const btn = document.createElement('button');
+      btn.type='button';
+      btn.className='card';
+      btn.dataset.id = p.id;
+      btn.dataset.side = 'right';
+      btn.innerHTML = `<span class="badge">${p.letter}</span><span>${p.adaptation}</span><span class="checkmark">✓</span>`;
+      btn.addEventListener('click', ()=>handleClick(btn,'right'));
+      colB.appendChild(btn);
+    });
+  }
+
+  function handleClick(card, side){
+    if(card.classList.contains('matched')) return;
+
+    if(side==='left'){
+      if(selectedLeft===card){ card.classList.remove('selected'); selectedLeft=null; return; }
+      if(selectedLeft) selectedLeft.classList.remove('selected');
+      selectedLeft = card;
+      card.classList.add('selected');
+    } else {
+      if(selectedRight===card){ card.classList.remove('selected'); selectedRight=null; return; }
+      if(selectedRight) selectedRight.classList.remove('selected');
+      selectedRight = card;
+      card.classList.add('selected');
+    }
+
+    if(selectedLeft && selectedRight){
+      checkMatch();
+    }
+  }
+
+  function checkMatch(){
+    const left = selectedLeft, right = selectedRight;
+    const isMatch = left.dataset.id === right.dataset.id;
+    const pair = pairs.find(p=>String(p.id)===left.dataset.id);
+
+    if(isMatch){
+      left.classList.remove('selected');
+      right.classList.remove('selected');
+      left.classList.add('matched');
+      right.classList.add('matched');
+      left.style.color = pair.color;
+      right.style.color = pair.color;
+      drawLine(left,right,pair);
+      score++;
+      scoreText.textContent = score+' / 5';
+      feedback.textContent = positiveMsgs[Math.floor(Math.random()*positiveMsgs.length)];
+      feedback.style.color = 'var(--correct)';
+      if(score===5) finishGame();
+    } else {
+      left.classList.add('wrong');
+      right.classList.add('wrong');
+      feedback.textContent = negativeMsgs[Math.floor(Math.random()*negativeMsgs.length)];
+      feedback.style.color = 'var(--wrong)';
+      setTimeout(()=>{
+        left.classList.remove('wrong','selected');
+        right.classList.remove('wrong','selected');
+      }, reduceMotion? 0 : 420);
+    }
+    selectedLeft = null;
+    selectedRight = null;
+  }
+
+  function getColor(varColor){
+    return getComputedStyle(document.documentElement).getPropertyValue(varColor.replace('var(','').replace(')','')).trim() || varColor;
+  }
+
+  function drawLine(leftEl, rightEl, pair){
+    const areaRect = gameArea.getBoundingClientRect();
+    linesLayer.setAttribute('width', areaRect.width);
+    linesLayer.setAttribute('height', areaRect.height);
+    linesLayer.setAttribute('viewBox', `0 0 ${areaRect.width} ${areaRect.height}`);
+
+    const lr = leftEl.getBoundingClientRect();
+    const rr = rightEl.getBoundingClientRect();
+    const x1 = lr.right - areaRect.left;
+    const y1 = lr.top + lr.height/2 - areaRect.top;
+    const x2 = rr.left - areaRect.left;
+    const y2 = rr.top + rr.height/2 - areaRect.top;
+    const midX = (x1+x2)/2;
+
+    const d = `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d', d);
+    path.setAttribute('fill','none');
+    path.setAttribute('stroke', getColor(pair.color));
+    path.setAttribute('stroke-width','3.5');
+    path.setAttribute('stroke-linecap','round');
+    path.setAttribute('opacity','0.85');
+
+    if(!reduceMotion){
+      const len = 400;
+      path.style.strokeDasharray = len;
+      path.style.strokeDashoffset = len;
+      path.style.transition = 'stroke-dashoffset .5s ease';
+      linesLayer.appendChild(path);
+      requestAnimationFrame(()=>{ path.style.strokeDashoffset = 0; });
+    } else {
+      linesLayer.appendChild(path);
+    }
+
+    lineEls[pair.id] = {path, leftEl, rightEl, pair};
+  }
+
+  function redrawLines(){
+    const areaRect = gameArea.getBoundingClientRect();
+    linesLayer.setAttribute('width', areaRect.width);
+    linesLayer.setAttribute('height', areaRect.height);
+    linesLayer.setAttribute('viewBox', `0 0 ${areaRect.width} ${areaRect.height}`);
+    Object.values(lineEls).forEach(({path,leftEl,rightEl})=>{
+      const lr = leftEl.getBoundingClientRect();
+      const rr = rightEl.getBoundingClientRect();
+      const x1 = lr.right - areaRect.left;
+      const y1 = lr.top + lr.height/2 - areaRect.top;
+      const x2 = rr.left - areaRect.left;
+      const y2 = rr.top + rr.height/2 - areaRect.top;
+      const midX = (x1+x2)/2;
+      path.setAttribute('d', `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`);
+    });
+  }
+
+  window.addEventListener('resize', redrawLines);
+
+  function finishGame(){
+    feedback.textContent = "All matched! 🌿";
+    completion.classList.add('show');
+    if(!reduceMotion) spawnLeaves();
+  }
+
+  function spawnLeaves(){
+    const layer = document.createElement('div');
+    layer.className='confetti-layer';
+    document.body.appendChild(layer);
+    const emojis = ['🍃','🌿','🌱','🌸'];
+    for(let i=0;i<26;i++){
+      const leaf = document.createElement('span');
+      leaf.className='leaf';
+      leaf.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      leaf.style.left = Math.random()*100+'vw';
+      leaf.style.animationDuration = (2.6+Math.random()*2.2)+'s';
+      leaf.style.animationDelay = (Math.random()*0.6)+'s';
+      leaf.style.fontSize = (1+Math.random()*1.1)+'rem';
+      layer.appendChild(leaf);
+      leaf.addEventListener('animationend', ()=>leaf.remove());
+    }
+    setTimeout(()=>layer.remove(), 5500);
+  }
+
+  function resetGame(){
+    score = 0;
+    selectedLeft = null;
+    selectedRight = null;
+    scoreText.textContent = '0 / 5';
+    feedback.textContent = '\u00A0';
+    completion.classList.remove('show');
+    linesLayer.innerHTML = '';
+    Object.keys(lineEls).forEach(k=>delete lineEls[k]);
+    buildCards();
+  }
+
+  restartBtn.addEventListener('click', resetGame);
+
+  buildCards();
+})();
+</script>
+
+</body>
+</html>
